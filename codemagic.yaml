@@ -44,7 +44,8 @@ workflows:
     scripts: [
       {name: "Create", script: "flutter create --platforms=android --project-name ain_al_alam ."},
       {name: "Packages", script: "flutter pub get"},
-      {name: "Build APK", script: "flutter build apk --release"}
+       {name: "Fix desugaring", script: "perl -0pi -e 's/compileOptions \\{/compileOptions {\\n isCoreLibraryDesugaringEnabled = true/' android/app/build.gradle.kts && echo 'dependencies { coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.5\") }' >> android/app/build.gradle.kts"},
+     {name: "Build APK", script: "flutter build apk --release"}
     ],
     artifacts: ["build/app/outputs/flutter-apk/*.apk"]
   }

@@ -166,6 +166,8 @@ class _HomePageState extends State<HomePage> {
     ProfilePage(),
 ];
 
+   @override
+  Widget build(BuildContext context) {
     return DefaultTabController(
       length: pages.length,
       child: Scaffold(
@@ -190,6 +192,57 @@ class _HomePageState extends State<HomePage> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+class NewsPage extends StatelessWidget {
+  const NewsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      body: Center(
+        child: Text('الأخبار', style: TextStyle(fontSize: 24)),
+      ),
+    );
+  }
+}
+
+class VideoPage extends StatelessWidget {
+  const VideoPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      body: Center(
+        child: Text('الفيديو', style: TextStyle(fontSize: 24)),
+      ),
+    );
+  }
+}
+
+class SavedPage extends StatelessWidget {
+  const SavedPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      body: Center(
+        child: Text('المحفوظة', style: TextStyle(fontSize: 24)),
+      ),
+    );
+  }
+}
+
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      body: Center(
+        child: Text('حسابي', style: TextStyle(fontSize: 24)),
       ),
     );
   }

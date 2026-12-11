@@ -38,8 +38,8 @@ workflows:
   
   android-workflow: {
     name: "Ain Al Alam Android",
-    max_build_duration: 60,
-    instance_type: linux,
+    max_build_duration: 60,                
+    
     environment: {flutter: stable},
     scripts: [
       {name: "Create", script: "flutter create --platforms=android --project-name ain_al_alam ."},

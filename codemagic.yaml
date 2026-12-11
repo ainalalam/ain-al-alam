@@ -1,0 +1,33 @@
+workflows:
+  web-workflow:
+    name: Ain Al Alam Web
+    max_build_duration: 60
+    environment:
+      flutter: stable
+    scripts:
+      - name: Create project files
+        script: |
+          flutter create --platforms=web,ios --project-name ain_al_alam .
+      - name: Get packages
+        script: flutter pub get
+      - name: Build web
+        script: flutter build web --release
+    artifacts:
+      - build/web/**
+
+  ios-workflow:
+    name: Ain Al Alam iOS
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+    scripts:
+      - name: Create project files
+        script: |
+          flutter create --platforms=web,ios --project-name ain_al_alam .
+      - name: Get packages
+        script: flutter pub get
+      - name: Build iOS
+        script: flutter build ipa --release --no-codesign
+    artifacts:
+      - build/ios/ipa/*.ipa

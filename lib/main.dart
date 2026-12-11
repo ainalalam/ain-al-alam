@@ -164,3 +164,33 @@ class _HomePageState extends State<HomePage> {
     VideoPage(),
     SavedPage(),
     ProfilePage(),
+];
+
+    return DefaultTabController(
+      length: pages.length,
+      child: Scaffold(
+        body: TabBarView(
+          children: pages,
+        ),
+        bottomNavigationBar: Material(
+          color: Colors.white,
+          elevation: 8,
+          child: TabBar(
+            labelColor: Colors.teal,
+            unselectedLabelColor: Colors.grey,
+            indicatorColor: Colors.teal,
+            labelStyle: const TextStyle(fontSize: 11),
+            tabs: const [
+              Tab(icon: Icon(Icons.home), text: 'الرئيسية'),
+              Tab(icon: Icon(Icons.article), text: 'الأخبار'),
+              Tab(icon: Icon(Icons.mosque), text: 'الصلاة'),
+              Tab(icon: Icon(Icons.cloud), text: 'الطقس'),
+              Tab(icon: Icon(Icons.currency_exchange), text: 'العملات'),
+              Tab(icon: Icon(Icons.settings), text: 'الإعدادات'),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

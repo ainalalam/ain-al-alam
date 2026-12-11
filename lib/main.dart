@@ -164,6 +164,7 @@ class _HomePageState extends State<HomePage> {
     VideoPage(),
     SavedPage(),
     ProfilePage(),
+    SettingsPage(),
 ];
 
    @override
@@ -243,6 +244,18 @@ class ProfilePage extends StatelessWidget {
     return const Scaffold(
       body: Center(
         child: Text('حسابي', style: TextStyle(fontSize: 24)),
+      ),
+    );
+  }
+}
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      body: Center(
+        child: Text('الإعدادات', style: TextStyle(fontSize: 24)),
       ),
     );
   }

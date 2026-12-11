@@ -197,19 +197,107 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
-class NewsPage extends StatelessWidget {
+class NewsPage extends StatefulWidget {
   const NewsPage({super.key});
+  @override
+  State<NewsPage> createState() => _NewsPageState();
+}
+
+class _NewsPageState extends State<NewsPage> {
+  late Future<List<NewsItem>> future;
+  @override
+  void initState() {
+    super.initState();
+    future = NewsService().fetchNews();
+  }
+
+  Future<void> refresh() async {
+    setState(() => future = NewsService().fetchNews());
+    await future;
+  }
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text('الأخبار', style: TextStyle(fontSize: 24)),
+    return Scaffold(
+      appBar: AppBar(title: const Text('عين العالم')),
+      body: FutureBuilder<List<NewsItem>>(
+        future: future,
+        builder: (context, snap) {
+          if (snap.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          final items = snap.data ?? [];
+          if (items.isEmpty) {
+            return Center(
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                const Text('تعذر جلب الأخبار، تحقق من الاتصال'),
+                const SizedBox(height: 12),
+                ElevatedButton(onPressed: refresh, child: const Text('إعادة المحاولة')),
+              ]),
+            );
+          }
+          return RefreshIndicator(
+            onRefresh: refresh,
+            child: ListView.builder(
+              itemCount: items.length,
+              itemBuilder: (context, i) {
+                final n = items[i];
+                return Card(
+                  margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => launchUrl(Uri.parse(n.link),
+                        mode: LaunchMode.externalApplication),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (n.image.isNotEmpty)
+                          Image.network(n.image,
+                              height: 190,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) => const SizedBox()),
+                        Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(n.title,
+                                  style: const TextStyle(
+                                      fontSize: 17, fontWeight: FontWeight.bold)),
+                              const SizedBox(height: 8),
+                              Row(children: [
+                                Text(n.source,
+                                    style: const TextStyle(color: Colors.amber)),
+                                const Spacer(),
+                                ValueListenableBuilder<List<NewsItem>>(
+                                  valueListenable: savedNews,
+                                  builder: (_, saved, __) {
+                                    final isSaved =
+                                        saved.any((s) => s.link == n.link);
+                                    return IconButton(
+                                      icon: Icon(isSaved
+                                          ? Icons.bookmark
+                                          : Icons.bookmark_border),
+                                      onPressed: () => toggleSave(n),
+                                    );
+                                  },
+                                ),
+                              ]),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          );
+        },
       ),
     );
   }
-}
-
 class VideoPage extends StatelessWidget {
   const VideoPage({super.key});
 

@@ -298,6 +298,7 @@ class _NewsPageState extends State<NewsPage> {
       ),
     );
   }
+}
 class VideoPage extends StatelessWidget {
   const VideoPage({super.key});
 

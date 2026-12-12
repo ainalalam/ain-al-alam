@@ -18,7 +18,7 @@ jobs:
         with:
           channel: stable
       - run: flutter create --platforms=android --project-name ain_al_alam .
-       - run: |
+      - run: |
           python3 - <<'PY'
           from pathlib import Path
           p = Path('android/app/build.gradle.kts')
